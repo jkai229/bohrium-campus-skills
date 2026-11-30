@@ -1,0 +1,14 @@
+{
+  "_comment": "术语表模板: 每个术语一个译名; status=locked 的译名会被机器核验, needs_review 不核验",
+  "source": "<glossary_candidates.json 或任务自带术语表路径>",
+  "terms": [
+    {
+      "term": "<原文术语 (照抄候选)>",
+      "translation": "<锁定译名; 拿不准留空字符串>",
+      "status": "locked | needs_review",
+      "forbidden_variants": ["<已知常见错译, 可空>"],
+      "context": "<可选: 原文中出现该术语的语境句, 写进批次提示词帮助选义>",
+      "note": "<可选: 译法依据, 如学科惯例/任务指定, 汇总进 result.json 的 translation_notes>"
+    }
+  ]
+}

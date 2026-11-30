@@ -1,0 +1,35 @@
+{
+  "_comment": "result.json 信封模板: output_contract 字段按 /input/case.json 逐字补齐, 不得省略",
+  "case_id": "<case_id>",
+  "status": "success | partial | failed | stuck",
+  "status_detail": "<一句话说明状态原因>",
+  "output_contract": {
+    "<契约字段名 (照抄 case.json)>": "<值; 拿不到写 null>"
+  },
+  "sources": [
+    {
+      "file": "<材料路径>",
+      "pages": "<页数>",
+      "extraction": "pdftotext | text | ocr"
+    }
+  ],
+  "artifacts": [
+    {"path": "bilingual.md", "produced": true},
+    {"path": "bilingual.json", "produced": true},
+    {"path": "glossary.json", "produced": true},
+    {"path": "verification.json", "produced": true}
+  ],
+  "translation_summary": {
+    "title": "<论文标题>",
+    "lang_in": "en",
+    "lang_out": "zh",
+    "segments_total": 0,
+    "segments_translated": 0,
+    "segments_uncertain": 0,
+    "skipped": [],
+    "scope": null
+  },
+  "verification": null,
+  "uncertainty": [],
+  "changes": []
+}
