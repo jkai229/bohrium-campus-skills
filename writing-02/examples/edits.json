@@ -1,0 +1,18 @@
+{
+  "segments": [
+    {
+      "id": "en-results-1",
+      "original": "In the case of these 12 membranes, it was only at 25 °C that we observed an association between higher porosity and higher conductivity.",
+      "revised": "For these 12 membranes, we observed an association between higher porosity and higher conductivity only at 25 °C.",
+      "type": "concision",
+      "reason": "Replace the long opening and cleft construction with a sample phrase and an active verb. Keep the temperature restriction on the observation and retain both directions of comparison."
+    },
+    {
+      "id": "zh-abstract-1",
+      "original": "对于这 12 张膜而言，我们仅在 25 °C 时观察到了较高孔隙率与较高电导率之间的关联。",
+      "revised": "在这 12 张膜中，我们仅在 25 °C 时观察到较高孔隙率与较高电导率相关。",
+      "type": "简洁性",
+      "reason": "用“在这 12 张膜中”交代样本范围，用“相关”收束“之间的关联”。保留“观察到”和“仅在 25 °C 时”，使中文摘要与英文结果的证据强度和适用条件一致。"
+    }
+  ]
+}
