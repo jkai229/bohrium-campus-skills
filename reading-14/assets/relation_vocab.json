@@ -1,0 +1,35 @@
+{
+  "$comment": "nanopub-extract 受控关系词表。key 是规范关系标识符（assertion.predicate.relation 取值）；iri 为推荐本体映射，无稳定术语时用本扩展命名空间 npx:（http://purl.org/nanopub/x/）；alt_terms 用于自然语言谓词归一化。机器可校验：validate_assertions.py 会检查 relation 是否在本表 keys 中。",
+  "namespace": {
+    "npx": "http://purl.org/nanopub/x/",
+    "ro": "http://purl.obolibrary.org/obo/",
+    "bfo": "http://purl.obolibrary.org/obo/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "sio": "http://semanticscience.org/resource/"
+  },
+  "relations": [
+    {"key": "causes", "label": "因果导致", "iri": "http://purl.obolibrary.org/obo/RO_0002410", "alt_terms": ["导致", "引起", "诱发", "促使", "造成", "causes", "leads to", "results in", "induces", "triggers", "drives", "gives rise to"]},
+    {"key": "contributes_to", "label": "促成/参与", "iri": "http://purl.obolibrary.org/obo/RO_0003302", "alt_terms": ["参与", "促成", "contributes to", "involved in", "plays a role in"]},
+    {"key": "increases", "label": "上调/增加", "iri": "http://purl.obolibrary.org/obo/RO_0002213", "alt_terms": ["增加", "上调", "提升", "促进", "增强", "increases", "raises", "upregulates", "promotes", "enhances", "elevates"]},
+    {"key": "decreases", "label": "下调/减少", "iri": "http://purl.obolibrary.org/obo/RO_0002212", "alt_terms": ["减少", "下调", "降低", "抑制", "削弱", "decreases", "lowers", "downregulates", "inhibits", "suppresses", "reduces", "attenuates"]},
+    {"key": "regulates", "label": "调控", "iri": "http://purl.obolibrary.org/obo/RO_0002211", "alt_terms": ["调控", "调节", "regulates", "modulates"]},
+    {"key": "associated_with", "label": "相关/关联", "iri": "http://purl.org/nanopub/x/associated_with", "alt_terms": ["与…相关", "与…关联", "associated with", "linked to", "related to"]},
+    {"key": "correlated_with", "label": "统计相关", "iri": "http://purl.org/nanopub/x/correlated_with", "alt_terms": ["相关", "呈正相关", "呈负相关", "correlated with", "correlation"]},
+    {"key": "part_of", "label": "组成部分", "iri": "http://purl.obolibrary.org/obo/BFO_0000050", "alt_terms": ["是…的一部分", "属于", "part of", "component of", "subunit of"]},
+    {"key": "has_part", "label": "包含部件", "iri": "http://purl.obolibrary.org/obo/BFO_0000051", "alt_terms": ["包含", "含有", "由…组成", "has part", "comprises", "consists of", "contains"]},
+    {"key": "is_a", "label": "类型/属于", "iri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type", "alt_terms": ["是一种", "属于", "is a", "is an", "is a type of", "instance of"]},
+    {"key": "has_property", "label": "具有属性", "iri": "http://purl.org/nanopub/x/has_property", "alt_terms": ["具有", "具备", "呈现", "表现为", "has property", "exhibits", "shows", "displays"]},
+    {"key": "produces", "label": "产生/产出", "iri": "http://purl.org/nanopub/x/produces", "alt_terms": ["产生", "生成", "合成", "分泌", "produces", "generates", "synthesizes", "secretes", "yields"]},
+    {"key": "encodes", "label": "编码", "iri": "http://purl.org/nanopub/x/encodes", "alt_terms": ["编码", "encodes", "codes for"]},
+    {"key": "expresses", "label": "表达", "iri": "http://purl.org/nanopub/x/expresses", "alt_terms": ["表达", "expresses"]},
+    {"key": "binds", "label": "结合", "iri": "http://purl.org/nanopub/x/binds", "alt_terms": ["结合", "与…结合", "binds", "interacts with", "binds to"]},
+    {"key": "located_in", "label": "位于", "iri": "http://purl.org/nanopub/x/located_in", "alt_terms": ["位于", "存在于", "located in", "present in", "expressed in", "localized to"]},
+    {"key": "measured_by", "label": "由…测量", "iri": "http://purl.org/nanopub/x/measured_by", "alt_terms": ["由…测量", "用…测定", "measured by", "assessed by", "quantified by", "determined by"]},
+    {"key": "observed_in", "label": "在…中观察到", "iri": "http://purl.org/nanopub/x/observed_in", "alt_terms": ["在…中观察到", "发现于", "observed in", "found in", "seen in"]},
+    {"key": "compared_to", "label": "相比", "iri": "http://purl.org/nanopub/x/compared_to", "alt_terms": ["相比", "相对于", "优于", "胜于", "高于", "低于", "compared to", "compared with", "versus", "relative to", "higher than", "lower than", "superior to", "inferior to", "better than", "worse than", "outperforms", "outperform", "beats"]},
+    {"key": "predicts", "label": "预测", "iri": "http://purl.org/nanopub/x/predicts", "alt_terms": ["预测", "预示", "predicts", "is predictive of"]},
+    {"key": "derived_from", "label": "来源于", "iri": "http://www.w3.org/ns/prov#wasDerivedFrom", "alt_terms": ["来源于", "由…得到", "derived from", "obtained from", "extracted from"]},
+    {"key": "proposes", "label": "提出（假设/模型）", "iri": "http://purl.org/nanopub/x/proposes", "alt_terms": ["提出", "假设", "认为", "proposes", "hypothesizes", "suggests", "argues"]},
+    {"key": "equivalent_to", "label": "等价/等同于", "iri": "http://www.w3.org/2002/07/owl#equivalentClass", "alt_terms": ["等同于", "等价于", "即", "相当于", "equivalent to", "equals", "is defined as"]}
+  ]
+}

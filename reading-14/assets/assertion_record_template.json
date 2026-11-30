@@ -1,0 +1,61 @@
+{
+  "$schema_note": "单条断言记录的字段字典。assertion_id/evidence_id/source_id 构成可回溯链；predicate.relation 必须取自 assets/relation_vocab.json 的 key。示意值仅供排版参考，非真实论文结果。",
+  "assertion_id": "A001",
+  "status": "verified",
+  "assertion": "在……条件下，X 导致 Y（单一、可独立判断真假的自然语言断言）",
+  "subject": {
+    "text": "X 的原文指称",
+    "type": "concept | variable | method | entity | material | organism | other",
+    "iri": null
+  },
+  "predicate": {
+    "text": "导致 / causes",
+    "relation": "causes",
+    "iri": "http://purl.obolibrary.org/obo/RO_0002410"
+  },
+  "object": {
+    "text": "Y 的原文指称",
+    "type": "concept | variable | method | entity | material | organism | other",
+    "iri": null
+  },
+  "condition": "让该断言成立的前提/限定条件；没有则填 null",
+  "scope": "量词、人群、时间窗、浓度/剂量范围、物种等范围限定；没有则填 null",
+  "polarity": "positive | negative",
+  "evidence": [
+    {
+      "evidence_id": "E001",
+      "quote": "从 pages.txt 逐字复制的、足以支撑该断言的最小连续原文片段",
+      "page": 3,
+      "paragraph": 2,
+      "section": "Results",
+      "figure": null,
+      "table": null,
+      "relation_to_assertion": "direct | inferred",
+      "note": null
+    }
+  ],
+  "source": {
+    "source_id": "S1",
+    "type": "paper",
+    "title": "论文标题",
+    "authors": ["作者 A", "作者 B"],
+    "year": 2017,
+    "doi": null,
+    "arxiv_id": null,
+    "version": "v1",
+    "venue": "期刊/会议名或 null",
+    "identifier": "用于回溯去重的唯一标识（优先 DOI，其次 arXiv/PMID/URL）"
+  },
+  "confidence": {
+    "level": "high | medium | low",
+    "basis": "置信度依据：证据直接性、原文措辞强弱、是否需跨句推断"
+  },
+  "quality": {
+    "over_broad": false,
+    "evidence_sufficient": true,
+    "subject_confused": false,
+    "relation_direction_ok": true
+  },
+  "dup_of": null,
+  "nanopub_uri": null
+}

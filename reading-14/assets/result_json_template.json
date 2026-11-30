@@ -1,0 +1,29 @@
+{
+  "$schema_note": "result.json 信封模板。case_id + status + status_detail 必填；output_contract 字段在运行时由 scaffold_contract.py 从 /input/case.json 提取后，作为顶层字段（null 占位）并入本骨架——契约字段必须在 result.json 顶层出现，不得嵌套。示意内容非真实案例结果。",
+  "case_id": "REQUIRED",
+  "status": "success | partial | failed | refused",
+  "status_detail": "一句话说明运行结果与原因",
+  "assertions": [],
+  "assertions_count": 0,
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "论文标题",
+      "authors": ["作者"],
+      "year": 0,
+      "doi": null,
+      "identifier": "DOI/arXiv/PMID/URL"
+    }
+  ],
+  "artifacts": [
+    {"path": "artifacts/assertions.json", "kind": "assertions", "description": "断言级结构化结果"},
+    {"path": "artifacts/nanopubs.trig", "kind": "nanopub-trig", "description": "纳米出版物 TriG 导出"},
+    {"path": "artifacts/manifest.json", "kind": "manifest", "description": "论文解析清单"}
+  ],
+  "uncertainty": [
+    {"item": "某字段", "why": "原文未报告 / 材料缺失 / 无法判断", "action": "人工复核位置"}
+  ],
+  "changes": [
+    {"step": "做了哪些关键动作", "reason": "为什么"}
+  ]
+}
