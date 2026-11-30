@@ -1,0 +1,76 @@
+{
+  "sources": [
+    {
+      "id": "lin",
+      "path": "material.md",
+      "kind": "literature",
+      "marker": "[1]"
+    },
+    {
+      "id": "wu",
+      "path": "material.md",
+      "kind": "literature",
+      "marker": "[2]"
+    },
+    {
+      "id": "protocol",
+      "path": "material.md",
+      "kind": "own"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "kind": "contribution",
+      "text": "本文设计了同一探头内的配对比较，拟记录载荷切换后首分钟的零点，并与稳定窗口对照。",
+      "links": [
+        {
+          "source": "protocol",
+          "locator": "L4",
+          "quote": "与稳定后的窗口配对比较。目前只有实验方案。"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "kind": "literature",
+      "text": "林禾在固定负载下记录了零点漂移[1]。",
+      "links": [
+        {
+          "source": "lin",
+          "locator": "L2",
+          "quote": "实验仅在固定负载下记录探头的零点漂移。"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "kind": "literature",
+      "text": "吴岚将考察范围扩大到两档载荷，但读数均取自稳定窗口[2]。",
+      "links": [
+        {
+          "source": "wu",
+          "locator": "L3",
+          "quote": "实验比较了两档载荷，所有读数均取自稳定后的窗口。"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "kind": "gap",
+      "text": "即使改变了载荷，现有两组观察仍未直接比较切换之初与稳定后的零点[1,2]。",
+      "links": [
+        {
+          "source": "lin",
+          "locator": "L2",
+          "quote": "实验仅在固定负载下记录探头的零点漂移。"
+        },
+        {
+          "source": "wu",
+          "locator": "L3",
+          "quote": "所有读数均取自稳定后的窗口。"
+        }
+      ]
+    }
+  ]
+}
