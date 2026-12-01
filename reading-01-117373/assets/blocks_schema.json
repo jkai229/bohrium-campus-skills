@@ -1,0 +1,28 @@
+{
+  "$comment": "规范化块的字段说明。normalize_blocks.py 的输出、reading_order.py 的输入都用此格式。",
+  "blocks": {
+    "id": "块唯一标识，如 p1-b0；无 id 时脚本自动生成",
+    "text": "块内文字内容（逐字，不做改写；公式/表格块可能为空，内容在 latex / markdown_table / table_html）",
+    "type": "title | heading | abstract | text | table | caption | equation | equation_number | figure | reference | footnote | chrome | author | affiliation | keywords",
+    "page": "物理页码，从 1 开始（上游 0-based 自动 +1）",
+    "bbox": "[左, 上, 右, 下]，PDF 点坐标，左上角为原点；上游归一化坐标已乘 page_size 换算",
+    "confidence": "置信度 0~1（可选）",
+    "level": "章节层级 1/2/3（可选，heading 类块用）",
+    "order": "上游给出的页内阅读顺序（可选，有则 reading_order 优先信任）",
+    "latex": "公式的 LaTeX 表示（equation 块）",
+    "markdown_table": "表格的 Markdown 管道表（objects 形态）",
+    "table_html": "表格的 <table><tr><td> 骨架（pages_dict 形态）",
+    "table_contents": "表格扁平单元格值列表",
+    "page_size": "[宽, 高]，PDF 点"
+  },
+  "example": {
+    "id": "p1-b3",
+    "text": "1 Introduction",
+    "type": "heading",
+    "page": 1,
+    "bbox": [104.6, 432.2, 314.0, 454.3],
+    "confidence": 0.89,
+    "level": 1,
+    "order": 4
+  }
+}
