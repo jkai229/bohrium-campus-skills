@@ -1,0 +1,72 @@
+{
+  "$schema_note": "图谱整体结构。graph.nodes/graph.edges 是主结果；graph.alignments 记录跨篇候选同一概念的合并依据或不得合并的冲突/不同对象（decision: merged/distinct/unresolved）；graph.queries 是实际执行的查询及结果；unreported 记录材料未报告的内容。节点含 scope(concept|instance) 与 field_evidence；边含 epistemic_status 与 conditions + field_evidence。字段与 scripts/validate_graph.py、scripts/export_graph.py 严格一致。",
+  "graph": {
+    "nodes": [
+      {
+        "node_id": "N001",
+        "type": "material",
+        "scope": "concept",
+        "name": "CuNi alloy",
+        "aliases": ["Cu-Ni"],
+        "sources": [{"evidence_id":"E001","source_id":"S1","paragraph_id":"p2",
+                     "quote":"...","relation_to_node":"direct"}],
+        "attributes": {},
+        "field_evidence": [],
+        "status": "verified",
+        "note": null
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": "R001",
+        "from": "N001",
+        "to": "N002",
+        "relation": "uses",
+        "relation_text": "采用",
+        "direction": "forward",
+        "epistemic_status": "direct",
+        "conditions": {},
+        "evidence": [{"evidence_id":"E010","source_id":"S1","paragraph_id":"p3",
+                      "quote":"...","relation_to_edge":"direct"}],
+        "field_evidence": [],
+        "confidence": {"level":"high","basis":"..."},
+        "note": null
+      }
+    ],
+    "alignments": [
+      {
+        "alignment_id": "AL001",
+        "nodes": ["N001", "N002"],
+        "decision": "merged | distinct | unresolved",
+        "basis": "合并或保持独立的依据（缩写展开、同名同义、或同名不同对象的原因）",
+        "evidence": [{"source_id":"S1","paragraph_id":"p1","quote":"..."}],
+        "note": null
+      }
+    ],
+    "conflicts": [
+      {
+        "conflict_id": "CF001",
+        "description": "源内或跨篇冲突的描述",
+        "edges_or_nodes": ["R001", "N003"],
+        "evidence": [{"source_id":"S1","paragraph_id":"p1","quote":"冲突一方的原文片段"}],
+        "resolution": "preserved | resolved",
+        "note": null
+      }
+    ],
+    "queries": []
+  },
+  "sources": [
+    {
+      "source_id": "S1",
+      "type": "paper",
+      "title": "论文标题（根 DOI/title/authors 只属于第一篇）",
+      "authors": ["作者 A"],
+      "year": 2024,
+      "doi": null,
+      "venue": null,
+      "license": null,
+      "identifier": "优先 DOI，其次 arXiv/PMID/URL"
+    }
+  ],
+  "unreported": []
+}

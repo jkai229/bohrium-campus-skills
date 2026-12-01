@@ -1,0 +1,18 @@
+{
+  "$schema_note": "result.json 标准信封模板。output_contract 的每个字段在运行时由 scaffold_contract.py 提取并作为顶层字段回填（拿不到值写 null 并在 uncertainty 说明）。信封字段与契约字段合并为 result.json 顶层。",
+  "case_id": "platform-provided",
+  "status": "success | partial | failed",
+  "status_detail": "完成情况说明",
+  "graph": {
+    "nodes": [],
+    "edges": [],
+    "alignments": [],
+    "conflicts": [],
+    "queries": []
+  },
+  "sources": [],
+  "artifacts": [],
+  "unreported": [],
+  "uncertainty": [],
+  "changes": []
+}

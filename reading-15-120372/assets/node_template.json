@@ -1,0 +1,35 @@
+{
+  "$schema_note": "单条节点记录模板。node_id/evidence_id/source_id 构成可回溯链。type 必须取自 assets/entity_type_vocab.json 的 types[].key；scope 区分概念类(concept)与本论文实例(instance)；canonical_key 由 scripts/validate_graph.py 自动计算（大小写敏感）。示意值仅供排版参考，非真实论文结果。",
+  "node_id": "N001",
+  "type": "researcher | material | method | task | metric | conclusion",
+  "scope": "concept | instance",
+  "name": "实体的首选原文指称（尽量用论文里的规范写法）",
+  "aliases": ["论文中出现过的别名/缩写/大小写变体，无则空数组"],
+  "sources": [
+    {
+      "evidence_id": "E001",
+      "source_id": "S1",
+      "paragraph_id": "JATS 段落 ID（组织方给定，禁止自造页码）",
+      "quote": "从语料逐字复制的、支撑该实体真实存在的原文片段",
+      "relation_to_node": "direct | inferred",
+      "note": null
+    }
+  ],
+  "attributes": {
+    "sample_size": null,
+    "value": null,
+    "condition": null,
+    "definition": null
+  },
+  "field_evidence": [
+    {
+      "field": "/attributes/value",
+      "kind": "number | unit | other",
+      "literal": "原文里的精确数字/单位字面（如 620、MPa）",
+      "context": "该字面附近的短上下文",
+      "evidence": {"source_id": "S1", "paragraph_id": "p5", "quote": "含该字面的原文句子"}
+    }
+  ],
+  "status": "verified | inferred | uncertain",
+  "note": null
+}

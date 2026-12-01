@@ -1,0 +1,37 @@
+{
+  "$comment": "literature-graph 受控关系词表。key 是规范关系标识符（edge.relation 取值）；label 为中文名；iri 为推荐本体映射（无稳定术语时用本技能扩展命名空间 lg:，即 http://purl.org/litgraph/）；alt_terms 用于自然语言谓词归一化（大小写不敏感子串匹配）。机器可校验：validate_graph.py 检查 relation 是否在本表 keys 中，query_graph.py 用 key 检索边。",
+  "namespace": {
+    "lg": "http://purl.org/litgraph/",
+    "ro": "http://purl.obolibrary.org/obo/",
+    "bfo": "http://purl.obolibrary.org/obo/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "sio": "http://semanticscience.org/resource/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  },
+  "core_relations": {
+    "$comment": "题面点名要求的五类关系，优先使用",
+    "uses": "使用",
+    "compares": "比较",
+    "outperforms": "优于",
+    "supports": "支持",
+    "contradicts": "矛盾"
+  },
+  "relations": [
+    {"key": "uses", "label": "使用/采用", "iri": "http://purl.org/litgraph/uses", "alt_terms": ["使用", "采用", "利用", "运用", "用", "借助", "基于…实现", "uses", "used", "using", "employs", "employed", "adopts", "applied", "leverages", "with"]},
+    {"key": "compares", "label": "比较/对比", "iri": "http://purl.org/litgraph/compares", "alt_terms": ["比较", "对比", "相比", "对照", "compares", "compared to", "compared with", "versus", "vs.", "relative to", "benchmarked against"]},
+    {"key": "outperforms", "label": "优于/胜过", "iri": "http://purl.org/litgraph/outperforms", "alt_terms": ["优于", "胜过", "超过", "高于", "低于", "更好", "更优", "领先", "outperforms", "outperform", "surpasses", "exceeds", "beats", "better than", "superior to", "higher than", "lower than", "achieves higher", "improves over"]},
+    {"key": "supports", "label": "支持/印证", "iri": "http://purl.org/litgraph/supports", "alt_terms": ["支持", "印证", "证实", "验证", "一致", "相符", "支撑", "supports", "confirms", "corroborates", "is consistent with", "agrees with", "validates", "backs", "in line with"]},
+    {"key": "contradicts", "label": "矛盾/冲突", "iri": "http://purl.org/litgraph/contradicts", "alt_terms": ["矛盾", "冲突", "相悖", "相反", "不一致", "不符", "contradicts", "conflicts with", "disagrees with", "is inconsistent with", "contrary to", "in contrast to", "challenges", "refutes"]},
+    {"key": "causes", "label": "导致/因果", "iri": "http://purl.obolibrary.org/obo/RO_0002410", "alt_terms": ["导致", "引起", "诱发", "促使", "造成", "causes", "leads to", "results in", "induces", "triggers", "drives", "gives rise to", "due to"]},
+    {"key": "increases", "label": "增加/上调", "iri": "http://purl.obolibrary.org/obo/RO_0002213", "alt_terms": ["增加", "上调", "提升", "促进", "增强", "改善", "increases", "raises", "upregulates", "promotes", "enhances", "elevates", "improves"]},
+    {"key": "decreases", "label": "减少/下调", "iri": "http://purl.obolibrary.org/obo/RO_0002212", "alt_terms": ["减少", "下调", "降低", "抑制", "削弱", "decreases", "lowers", "downregulates", "inhibits", "suppresses", "reduces", "attenuates", "diminishes"]},
+    {"key": "has_property", "label": "具有属性", "iri": "http://purl.org/litgraph/has_property", "alt_terms": ["具有", "具备", "呈现", "表现为", "has property", "exhibits", "shows", "displays", "is characterized by"]},
+    {"key": "measured_by", "label": "由…测量/评估", "iri": "http://purl.org/litgraph/measured_by", "alt_terms": ["由…测量", "用…测定", "以…评估", "通过…量化", "measured by", "assessed by", "quantified by", "determined by", "evaluated by"]},
+    {"key": "is_a", "label": "类型/属于", "iri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type", "alt_terms": ["是一种", "属于", "是…的一种", "is a", "is an", "is a type of", "instance of", "a class of"]},
+    {"key": "part_of", "label": "组成部分", "iri": "http://purl.obolibrary.org/obo/BFO_0000050", "alt_terms": ["是…的一部分", "属于…的组分", "part of", "component of", "subunit of", "a constituent of"]},
+    {"key": "has_part", "label": "包含部件", "iri": "http://purl.obolibrary.org/obo/BFO_0000051", "alt_terms": ["包含", "含有", "由…组成", "has part", "comprises", "consists of", "contains", "is composed of"]},
+    {"key": "produces", "label": "产生/产出", "iri": "http://purl.org/litgraph/produces", "alt_terms": ["产生", "生成", "合成", "制备", "产出", "produces", "generates", "synthesizes", "fabricates", "yields", "prepares"]},
+    {"key": "associated_with", "label": "相关/关联", "iri": "http://purl.org/litgraph/associated_with", "alt_terms": ["与…相关", "与…关联", "associated with", "linked to", "related to", "correlates with"]},
+    {"key": "derived_from", "label": "来源于", "iri": "http://www.w3.org/ns/prov#wasDerivedFrom", "alt_terms": ["来源于", "由…得到", "取自", "derived from", "obtained from", "extracted from", "based on", "built upon"]}
+  ]
+}

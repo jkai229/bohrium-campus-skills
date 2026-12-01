@@ -1,0 +1,54 @@
+{
+  "$comment": "literature-graph 实体类型词表。node.type 取值必须在本表 types[].key 中；validate_graph.py 据此校验。每种类型给出判定要点与反例，用于区分『论文里真实出现的对象』与『模型凭常识补全的概念』。",
+  "types": [
+    {
+      "key": "researcher",
+      "label": "研究者/团队",
+      "definition": "论文中作为研究主体出现的个人、课题组或机构（作者自述与他人转述都要区分）。",
+      "positive_hint": "人名、机构名、课题组名；出现在作者列表、致谢、引用他人工作时。",
+      "negative_hint": "不要把文献标题、DOI 或期刊名当作研究者实体。"
+    },
+    {
+      "key": "material",
+      "label": "材料/样本/对象",
+      "definition": "被研究的具体物理材料、化合物、样品、数据集、器件或生物对象。",
+      "positive_hint": "特定材料名称、化学式、样品编号、数据集名；有具体制备/来源描述。",
+      "negative_hint": "泛称（如『所有样品』『多种材料』）不算独立实体；不同论文的同名材料可能是不同对象，不得默认合并。"
+    },
+    {
+      "key": "method",
+      "label": "方法/技术/工具",
+      "definition": "用于完成任务的算法、流程、仪器、软件、表征手段或理论框架。",
+      "positive_hint": "有名称或可识别步骤的方法（含缩写），论文实际使用或提出的。",
+      "negative_hint": "仅被提及但论文未使用的方法，若成实体须 relation_to_node=inferred 并注明是转述。"
+    },
+    {
+      "key": "task",
+      "label": "任务/研究问题",
+      "definition": "论文要解决的任务、目标或研究问题（分类、预测、优化、合成、表征等）。",
+      "positive_hint": "题目、摘要或引言中明确『本文旨在/本文提出解决…』的表述。",
+      "negative_hint": "不要把结果数值或指标当任务。"
+    },
+    {
+      "key": "metric",
+      "label": "指标/变量",
+      "definition": "被测量或报告的数值指标、性能度量、物理量或观察变量（含单位和条件）。",
+      "positive_hint": "有明确数值与单位的量（如 RMSE、转化率、应力、温度、精度）；数值必须来自原文。",
+      "negative_hint": "不推断材料未提供的数值；单位不明确时不得补造。"
+    },
+    {
+      "key": "conclusion",
+      "label": "结论/发现",
+      "definition": "论文得出的结论、发现或主张（可独立判断真伪的陈述）。",
+      "positive_hint": "结果/讨论/结论部分的明确陈述，有证据支撑。",
+      "negative_hint": "推测、展望、综述转述他人结论须标 inferred 或归为他人结论。"
+    }
+  ],
+  "attribute_keys": {
+    "$comment": "节点可选属性键；值必须来自原文，禁止推断数值",
+    "sample_size": "样本量/规模",
+    "value": "数值（含单位，照抄原文）",
+    "condition": "适用条件（温度、浓度、模型、数据集等）",
+    "definition": "原文对实体的定义或描述"
+  }
+}
