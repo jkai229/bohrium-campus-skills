@@ -1,0 +1,42 @@
+{
+  "_comment": [
+    "result.json 模板。生成时:",
+    "1. 用 /input/case.json 的 output_contract 中的全部字段替换 _contract_* 占位区, 字段名与类型照抄契约, 缺失值写 null 并在 uncertainty 说明原因。",
+    "2. case_id 照抄 /input/case.json 的 case_id。",
+    "3. status 只能取 success | partial | failed | stuck, 并写 status_detail。",
+    "4. changes 为追加式变更记录, 每次写文件都追加一条。",
+    "5. 不要把示例中的任何字段当成正式答案。"
+  ],
+  "case_id": "{{从 /input/case.json 照抄}}",
+  "status": "partial",
+  "status_detail": "{{人类可读的状态说明, 含异常原因与可人工接管位置}}",
+  "contract": {
+    "_说明": "以下字段必须逐一对应 case.json 中 output_contract 的字段; 本节为占位示例, 实际以契约为准",
+    "summary": "{{契约要求字段1, 值或 null}}",
+    "key_points": "{{契约要求字段2, 值或 null}}"
+  },
+  "sources": [
+    {
+      "path": "{{材料相对路径, 如 /input/paper.pdf}}",
+      "pages": "{{总页数}}",
+      "extraction": "pdftotext-layout | ocr",
+      "warning": "{{如: 双栏版式/扫描件/部分缺失}}"
+    }
+  ],
+  "artifacts": [
+    "paper_card.md",
+    "chapter_summaries.md",
+    "knowledge_points.md",
+    "evidence_index.jsonl",
+    "anchor_report.json"
+  ],
+  "uncertainty": [
+    "{{未报告/无法判断条目及原因; 无则写: 无}}"
+  ],
+  "changes": [
+    {
+      "at": "{{ISO 时间}}",
+      "what": "{{本次修改内容}}"
+    }
+  ]
+}
